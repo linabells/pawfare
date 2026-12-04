@@ -36,7 +36,9 @@ const PawfareFlights = (() => {
   }
 
   function normalizeFare(payload) {
-    const { totalCents, currency } = payload;
+    const { currency } = payload;
+    // United uses snake_case; the other carrier feeds use camelCase.
+    const totalCents = payload.totalCents ?? payload.total_cents;
     return Number.isSafeInteger(totalCents) ? { cents: totalCents, currency } : null;
   }
 
