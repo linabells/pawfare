@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find a flight for you and your pet with Pawfare, a fictional pet travel booking demo.">
+  <meta name="theme-color" content="#eff5ff">
+  <title>Pawfare | Flights for you and your pet</title>
+  <link rel="icon" type="image/png" href="./assets/pawfare-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./flights.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="plane" viewBox="0 0 24 24"><path d="M17 21v-8l5-3V8l-5 1-5-6H9l3 7-6 2-3-2-1 1 3 5 7-1 2 6h3Z"/></symbol>
+    <symbol id="paw" viewBox="0 0 24 24"><ellipse cx="5" cy="9" rx="2" ry="2.8" transform="rotate(-17 5 9)"/><ellipse cx="10" cy="5.8" rx="2" ry="2.8"/><ellipse cx="15" cy="5.8" rx="2" ry="2.8"/><ellipse cx="19.5" cy="9.3" rx="2" ry="2.8" transform="rotate(17 19.5 9.3)"/><path d="M7 17c0-1.1.8-2.1 2-3 1.4-1.1 1.7-2 3.3-2s2.1.9 3.5 2c1.1.9 1.9 1.9 1.9 3 0 1.8-1.4 2.6-2.8 2.5-1-.1-1.7-.6-2.6-.6s-1.7.5-2.7.6C8.1 19.6 7 18.7 7 17Z"/></symbol>
+    <symbol id="case" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M9 6V4h6v2M8 10v6m4-6v6m4-6v6"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4m5 4H5m4-4-4 4 4 4"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="5.7"/><path d="m15 15 4 4"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+  <div class="site-shell" id="top">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Pawfare home">
+        <img src="./assets/pawfare-icon.png" alt="" width="41" height="41">
+        <span>Pawfare<span class="brand-period">.</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a class="nav-current" href="#find-flights"><svg class="icon" aria-hidden="true"><use href="#plane"/></svg> Find flights</a>
+        <button type="button" class="nav-guide" data-dialog="guide"><svg class="icon" aria-hidden="true"><use href="#case"/></svg> Pet travel guide</button>
+      </nav>
+      <button type="button" class="trips-button" data-dialog="trips"><svg class="icon" aria-hidden="true"><use href="#case"/></svg> My trips</button>
+    </header>
+
+    <main>
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">The best trips<br>are <em>together.</em></h1>
+          <p>Compare pet-friendly flights and find a seat for you and your favorite travel buddy.</p>
+        </div>
+        <div class="hero-visual">
+          <svg class="flight-path" viewBox="0 0 620 420" fill="none" aria-hidden="true">
+            <path d="M-5 290c118-115 213-94 321-16 85 62 209 74 248 3 32-59-24-126-86-112-42 9-44 48-8 61 51 19 108-54 110-112" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 7" stroke-linecap="round"/>
+            <circle cx="69" cy="234" r="4" stroke="currentColor" stroke-width="1.5"/>
+            <use href="#plane" x="566" y="91" width="25" height="25" transform="rotate(-23 578 103)" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <img class="hero-dog" src="./assets/corgi.webp" alt="A smiling tan-and-white corgi in a blue bandana" width="972" height="900" fetchpriority="high">
+          <div class="boarding-pass" aria-hidden="true">
+            <div class="pass-top"><svg class="icon"><use href="#plane"/></svg><span>BOARDING PASS</span></div>
+            <div class="pass-route"><b>SFO</b><i></i><b>LAX</b></div>
+            <div class="pass-name"><svg class="icon"><use href="#paw"/></svg> Passenger + pet</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="search-panel" id="find-flights" aria-label="Flight search">
+        <form id="search-form">
+          <div class="search-top">
+            <fieldset class="trip-options">
+              <legend class="sr-only">Trip type</legend>
+              <label><input type="radio" name="tripType" value="one-way" checked><span>One-way</span></label>
+              <label><input type="radio" name="tripType" value="round-trip"><span>Round trip</span></label>
+            </fieldset>
+            <span class="travel-party"><svg class="icon" aria-hidden="true"><use href="#paw"/></svg> 1 traveler + 1 pet</span>
+          </div>
+          <div class="search-fields" id="search-fields">
+            <div class="route-fields">
+              <label class="field">
+                <span class="field-label"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg> From</span>
+                <select id="origin" name="origin" required></select>
+                <svg class="icon field-chevron" aria-hidden="true"><use href="#down"/></svg>
+              </label>
+              <button type="button" class="swap-button" id="swap" aria-label="Swap origin and destination"><svg class="icon" aria-hidden="true"><use href="#swap"/></svg></button>
+              <label class="field">
+                <span class="field-label"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg> To</span>
+                <select id="destination" name="destination" required></select>
+                <svg class="icon field-chevron" aria-hidden="true"><use href="#down"/></svg>
+              </label>
+            </div>
+            <label class="field date-field">
+              <span class="field-label"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg> Depart</span>
+              <input type="date" id="depart" name="depart" required>
+            </label>
+            <label class="field date-field" id="return-field" hidden>
+              <span class="field-label"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg> Return</span>
+              <input type="date" id="return" name="return" disabled>
+            </label>
+            <label class="field pet-field">
+              <span class="field-label"><svg class="icon" aria-hidden="true"><use href="#paw"/></svg> Pet</span>
+              <select name="pet" id="pet"><option value="dog">Small dog</option><option value="cat">Cat</option></select>
+              <svg class="icon field-chevron" aria-hidden="true"><use href="#down"/></svg>
+            </label>
+            <button type="submit" class="primary search-button"><svg class="icon" aria-hidden="true"><use href="#search"/></svg> Search flights</button>
+          </div>
+          <p id="search-error" class="search-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section class="results" id="results" aria-labelledby="results-title" hidden>
+        <button type="button" class="text-button back-button" id="back-home">‹ &nbsp; Back to home</button>
+        <div class="results-heading">
+          <div>
+            <h1 id="results-title" tabindex="-1"></h1>
+            <p id="results-summary"></p>
+          </div>
+          <label class="sort-label">Sort by
+            <span><select id="sort"><option value="departure">Departure time</option><option value="price">Lowest fare</option></select><svg class="icon" aria-hidden="true"><use href="#down"/></svg></span>
+          </label>
+        </div>
+        <div class="flight-list" id="flight-list" aria-label="Available flights"></div>
+        <p class="results-note">All itineraries and fares are simulated for this demo.</p>
+      </section>
+
+      <section class="popular" id="popular" aria-labelledby="popular-title">
+        <div class="popular-title">
+          <h2 id="popular-title">Popular routes</h2>
+          <p>Start with a favorite.</p>
+        </div>
+        <div class="route-links">
+          <button type="button" data-route="SFO,LAX"><svg class="icon" aria-hidden="true"><use href="#plane"/></svg><span>San Francisco <b>→</b> Los Angeles</span></button>
+          <button type="button" data-route="SEA,SFO"><svg class="icon" aria-hidden="true"><use href="#plane"/></svg><span>Seattle <b>→</b> San Francisco</span></button>
+          <button type="button" data-route="LAX,JFK"><svg class="icon" aria-hidden="true"><use href="#plane"/></svg><span>Los Angeles <b>→</b> New York</span></button>
+        </div>
+      </section>
+    </main>
+
+    <footer><span><strong>Pawfare.</strong> Fictional flight booking demo.</span><span>USD</span></footer>
+  </div>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <form method="dialog"><button class="dialog-close" aria-label="Close dialog"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
+</body>
+</html>
